@@ -1,73 +1,235 @@
-# Welcome to your Lovable project
+# 메디스텝(MediStep) — 암 전문 요양병원 매칭 플랫폼
 
-## Project info
+> 전국 300여 개 암 전문 요양병원 정보와 24시간 실시간 상담을 통해,
+> 환자와 가족에게 딱 맞는 요양병원을 쉽고 빠르게 찾아주는 **반응형 웹 랜딩 플랫폼**입니다.
 
-**URL**: https://lovable.dev/projects/16d80ac5-6c96-48e7-a04a-5daba9a9167a
+<div align="center">
 
-## How can I edit this code?
+`React 18` · `TypeScript` · `Vite` · `Tailwind CSS` · `shadcn/ui`
 
-There are several ways of editing your application.
+</div>
 
-**Use Lovable**
+---
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/16d80ac5-6c96-48e7-a04a-5daba9a9167a) and start prompting.
+## 목차
 
-Changes made via Lovable will be committed automatically to this repo.
+1. [프로젝트 소개](#1-프로젝트-소개)
+2. [주요 기능](#2-주요-기능)
+3. [화면 구성](#3-화면-구성)
+4. [기술 스택](#4-기술-스택)
+5. [빠른 시작 (설치 · 실행)](#5-빠른-시작-설치--실행)
+6. [프로젝트 폴더 구조](#6-프로젝트-폴더-구조)
+7. [배포 방법](#7-배포-방법)
+8. [고객사 전달 시 교체해야 할 항목](#8-고객사-전달-시-교체해야-할-항목-중요)
+9. [향후 개발 로드맵](#9-향후-개발-로드맵)
+10. [추가 문서](#10-추가-문서)
 
-**Use your preferred IDE**
+---
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## 1. 프로젝트 소개
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+**메디스텝(MediStep)** 은 암 환자와 그 가족이 상황에 맞는 요양병원을 손쉽게 찾을 수 있도록 돕는 매칭 서비스의 웹 프론트엔드입니다.
 
-Follow these steps:
+| 항목 | 내용 |
+|------|------|
+| 서비스명 | 메디스텝 (MediStep) |
+| 분야 | 암 전문 요양병원 검색 · 매칭 · 상담 연결 |
+| 핵심 가치 | 검증된 병원 정보 · 24시간 전문 상담 · AI 맞춤 매칭 |
+| 산출물 형태 | 반응형 싱글 페이지(랜딩) 웹 애플리케이션 |
+| 대상 사용자 | 암 환자 본인 및 보호자(가족), 제휴 요양병원 |
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+이 저장소는 **화면(프론트엔드) 구현체**입니다. 현재 버전은 서버·데이터베이스 연동 없이 **디자인이 완성된 정적 랜딩 페이지**로 동작하며, 병원 목록·후기·통계 등은 실제 운영 데이터로 교체할 수 있도록 예시 데이터로 채워져 있습니다. (백엔드 연동 계획은 [9. 향후 개발 로드맵](#9-향후-개발-로드맵) 참고)
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+---
 
-# Step 3: Install the necessary dependencies.
-npm i
+## 2. 주요 기능
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+- 🏥 **요양병원 검색 UI** — 병원명/지역 키워드, 지역 선택(서울·경기 등 10개), 전문분야 선택(암전문·호스피스·재활 등 6개)으로 조건 검색하는 인터페이스
+- 🔍 **병원 카드 리스트** — 병원명·지역·거리·평점·리뷰 수·전문 치료분야 태그·상담 가능 여부를 한눈에 보여주는 카드형 목록
+- 💬 **상담 신청 폼** — 환자와의 관계, 연락처, 희망 지역을 입력받는 4단계 상담 안내 및 신청 UI
+- ⭐ **이용 후기 & 성과 지표** — 실제 이용자 후기 카드와 만족도·상담 완료·제휴 병원 수 등 핵심 지표 표시
+- 📱 **완전 반응형** — 모바일/태블릿/데스크톱 대응, 모바일 햄버거 메뉴 제공
+- 🎨 **브랜드 디자인 시스템** — 에메랄드 그린을 주색으로 하는 일관된 그라디언트·카드·애니메이션 UI
+
+> ℹ️ 현재 버튼/폼은 **디자인과 동작 흐름이 구현된 UI 단계**이며, 실제 검색 결과 필터링과 상담 신청 데이터 전송(백엔드)은 다음 단계에서 연동됩니다.
+
+---
+
+## 3. 화면 구성
+
+싱글 페이지가 위에서 아래로 다음 7개 섹션으로 구성됩니다. (파일: [`src/pages/Index.tsx`](src/pages/Index.tsx))
+
+| 순서 | 섹션 | 파일 | 설명 |
+|:---:|------|------|------|
+| 1 | 헤더 | [`Header.tsx`](src/components/Header.tsx) | 로고, 상단 내비게이션, 대표번호, 24시간 상담·병원 등록 버튼, 모바일 메뉴 |
+| 2 | 히어로 | [`HeroSection.tsx`](src/components/HeroSection.tsx) | 핵심 메시지, 주요 CTA, 4대 지표(300+/24·7/98%/5,000+), 3대 강점 소개 |
+| 3 | 병원 검색 | [`HospitalSearch.tsx`](src/components/HospitalSearch.tsx) | 검색 폼(키워드·지역·분야) + 병원 카드 목록 |
+| 4 | 서비스 특징 | [`ServiceFeatures.tsx`](src/components/ServiceFeatures.tsx) | 6가지 차별점 + 무료 상담 유도 배너 |
+| 5 | 상담 프로세스 | [`ConsultationProcess.tsx`](src/components/ConsultationProcess.tsx) | 상담 4단계 안내 + 상담 신청 폼 |
+| 6 | 이용 후기 | [`Testimonials.tsx`](src/components/Testimonials.tsx) | 이용자 후기 3건 + 성과 지표 |
+| 7 | 푸터 | [`Footer.tsx`](src/components/Footer.tsx) | 회사 정보, 서비스/고객지원 링크, 운영시간, 소셜, 저작권 |
+
+내비게이션은 앵커(`#home`, `#search`, `#consultation`, `#about`, `#contact`)로 해당 섹션까지 스크롤 이동합니다.
+
+> 각 섹션의 구성 요소와 데이터 구조에 대한 상세 설명은 [docs/개발_가이드.md](docs/개발_가이드.md)를 참고하세요.
+
+---
+
+## 4. 기술 스택
+
+| 구분 | 기술 | 용도 |
+|------|------|------|
+| 빌드 도구 | **Vite 5** | 초고속 개발 서버 및 프로덕션 번들링 |
+| 언어 | **TypeScript 5.5** | 정적 타입 기반 개발 |
+| UI 라이브러리 | **React 18.3** | 컴포넌트 기반 UI |
+| 스타일링 | **Tailwind CSS 3.4** | 유틸리티 클래스 기반 스타일링 |
+| 컴포넌트 | **shadcn/ui (Radix UI)** | 접근성 높은 UI 컴포넌트 세트(48종 내장) |
+| 아이콘 | **lucide-react** | 벡터 아이콘 |
+| 라우팅 | **react-router-dom 6** | 페이지 라우팅 |
+| 폼/검증 | **react-hook-form + zod** | 폼 상태 관리 및 유효성 검증(확장용 내장) |
+| 데이터 패칭 | **@tanstack/react-query** | 서버 상태 관리(백엔드 연동 대비 내장) |
+| 알림 UI | **sonner** + Radix Toast | 토스트 알림 |
+| 차트 | **recharts** | 데이터 시각화(확장용 내장) |
+
+> `react-query`, `react-hook-form`, `zod`, `recharts` 등은 향후 백엔드·대시보드 확장을 위해 미리 포함되어 있으며, 현재 랜딩 페이지에서는 일부만 사용됩니다.
+
+---
+
+## 5. 빠른 시작 (설치 · 실행)
+
+### 사전 준비물
+- **Node.js 18 이상** (권장: LTS 버전) — [nvm으로 설치](https://github.com/nvm-sh/nvm#installing-and-updating)
+- npm (Node.js에 기본 포함)
+
+### 설치 및 실행
+
+```bash
+# 1) 저장소 클론 (또는 전달받은 zip 압축 해제)
+git clone <저장소_주소>
+cd medistep-care-connect
+
+# 2) 의존성 설치
+npm install
+
+# 3) 개발 서버 실행 (파일 저장 시 자동 새로고침)
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+실행 후 터미널에 표시되는 주소(기본 **http://localhost:8080**)를 브라우저에서 엽니다.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+### 주요 스크립트
 
-**Use GitHub Codespaces**
+| 명령어 | 설명 |
+|--------|------|
+| `npm run dev` | 개발 서버 실행 (Hot Reload) |
+| `npm run build` | 프로덕션 빌드 → `dist/` 폴더 생성 |
+| `npm run build:dev` | 개발 모드 빌드(디버깅용) |
+| `npm run preview` | 빌드된 결과물을 로컬에서 미리보기 |
+| `npm run lint` | ESLint 코드 검사 |
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+---
 
-## What technologies are used for this project?
+## 6. 프로젝트 폴더 구조
 
-This project is built with:
+```
+medistep-care-connect/
+├── public/                  # 정적 파일(파비콘, robots.txt 등)
+├── src/
+│   ├── components/          # 화면 섹션 컴포넌트
+│   │   ├── Header.tsx           # 상단 헤더 / 내비게이션
+│   │   ├── HeroSection.tsx      # 메인 히어로 영역
+│   │   ├── HospitalSearch.tsx   # 병원 검색 + 결과 카드
+│   │   ├── ServiceFeatures.tsx  # 서비스 특징
+│   │   ├── ConsultationProcess.tsx # 상담 프로세스 + 신청 폼
+│   │   ├── Testimonials.tsx     # 이용 후기 + 성과
+│   │   ├── Footer.tsx           # 푸터
+│   │   └── ui/                  # shadcn/ui 공통 컴포넌트(48종)
+│   ├── pages/
+│   │   ├── Index.tsx            # 메인 페이지(섹션 조립)
+│   │   └── NotFound.tsx         # 404 페이지
+│   ├── hooks/               # 커스텀 훅(use-mobile, use-toast)
+│   ├── lib/                 # 유틸리티(cn 등)
+│   ├── App.tsx              # 라우팅·전역 프로바이더 설정
+│   ├── main.tsx             # 앱 진입점
+│   └── index.css           # 전역 스타일 · 디자인 토큰
+├── index.html              # HTML 진입점 · SEO 메타 태그
+├── tailwind.config.ts      # Tailwind 설정
+├── vite.config.ts          # Vite 설정
+└── package.json            # 의존성 · 스크립트
+```
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+---
 
-## How can I deploy this project?
+## 7. 배포 방법
 
-Simply open [Lovable](https://lovable.dev/projects/16d80ac5-6c96-48e7-a04a-5daba9a9167a) and click on Share -> Publish.
+이 프로젝트는 **정적 사이트**로 빌드되므로 대부분의 호스팅 서비스에 무료로 배포할 수 있습니다.
 
-## Can I connect a custom domain to my Lovable project?
+```bash
+npm run build      # dist/ 폴더에 배포용 결과물 생성
+```
 
-Yes, you can!
+생성된 `dist/` 폴더를 아래 서비스 중 하나에 올리면 됩니다.
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+- **Vercel** — 저장소 연결 후 자동 배포(추천, 무료)
+- **Netlify** — 드래그 앤 드롭 또는 저장소 연결
+- **Cloudflare Pages** — 저장소 연결
+- 기타 정적 호스팅(예: AWS S3 + CloudFront, GitHub Pages 등)
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+> 상세한 배포 절차와 커스텀 도메인 연결은 [docs/배포_가이드.md](docs/배포_가이드.md)를 참고하세요.
+
+---
+
+## 8. 고객사 전달 시 교체해야 할 항목 (중요)
+
+아래 항목들은 **디자인 확인용 예시 값**으로 채워져 있습니다. 실제 오픈 전 실제 정보로 교체가 필요합니다.
+(구체적인 수정 위치와 방법은 [docs/커스터마이징_가이드.md](docs/커스터마이징_가이드.md) 참고)
+
+| 항목 | 현재 예시 값 | 위치 |
+|------|-------------|------|
+| 대표 전화번호 | `1600-0000` | Header, Footer |
+| 대표 이메일 | `info@medistep.co.kr` | Footer |
+| 회사 주소 | `서울시 강남구 테헤란로 123 메디스텝빌딩` | Footer |
+| 사업자등록번호 | `123-45-67890` | Footer |
+| 저작권 연도 | `2024` | Footer |
+| 병원 목록 데이터 | 예시 병원 3건 | HospitalSearch |
+| 이용 후기 | 예시 후기 3건 | Testimonials |
+| 통계 지표 | 300+, 98%, 5,000+ 등 | HeroSection, Testimonials |
+| 소셜 미디어 링크 | `#`(빈 링크) | Footer |
+| 로고 | 텍스트 마크(`메`) | Header, Footer |
+
+> ✅ 이 저장소에는 **개인 API 키, 비밀번호, `.env` 파일 등 민감 정보가 포함되어 있지 않습니다.** (순수 프론트엔드 정적 페이지)
+
+---
+
+## 9. 향후 개발 로드맵
+
+현재는 화면(UI)이 완성된 단계이며, 실서비스화를 위해 다음 기능들을 단계적으로 붙일 수 있습니다.
+
+- [ ] **병원 데이터 API 연동** — 실제 병원 DB 연결 및 검색 필터링 동작
+- [ ] **상담 신청 백엔드 연동** — 폼 제출 시 데이터 저장 및 담당자 알림(이메일/문자)
+- [ ] **병원 상세 페이지** — 카드 클릭 시 개별 병원 상세 화면
+- [ ] **지도 기반 "내 주변 병원" 검색** — 위치 기반 서비스 연동
+- [ ] **관리자 페이지** — 병원/상담/후기 관리
+- [ ] **회원/로그인, 병원 제휴 등록 기능**
+- [ ] **실제 병원 사진 연동**(현재 이미지 영역은 그라디언트 플레이스홀더)
+
+---
+
+## 10. 추가 문서
+
+프로젝트를 인수받는 개발팀과 운영 담당자를 위한 상세 문서를 `docs/` 폴더에 포함했습니다.
+
+| 문서 | 내용 |
+|------|------|
+| [docs/개발_가이드.md](docs/개발_가이드.md) | 아키텍처, 컴포넌트별 상세 설명, 디자인 시스템, 데이터 구조 |
+| [docs/커스터마이징_가이드.md](docs/커스터마이징_가이드.md) | 문구·연락처·색상·병원 데이터 수정 방법, 백엔드 연동 가이드 |
+| [docs/배포_가이드.md](docs/배포_가이드.md) | 빌드 및 Vercel/Netlify/Cloudflare 배포, 커스텀 도메인 |
+| [CHANGELOG.md](CHANGELOG.md) | 개발 이력 및 버전 변경 내역 |
+
+---
+
+<div align="center">
+
+**메디스텝(MediStep)** · 암 환자와 가족을 위한 요양병원 매칭 플랫폼
+
+</div>
